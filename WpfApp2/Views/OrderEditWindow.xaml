@@ -1,0 +1,58 @@
+﻿<Window x:Class="WpfApp2.Views.OrderEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Заказ — Пиксель"
+        Height="480" Width="520"
+        WindowStartupLocation="CenterOwner"
+        Background="#F2F7FA"
+        ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="170"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Артикул заказа:" VerticalAlignment="Center" Margin="0,5"/>
+        <TextBox x:Name="txtArticul" Grid.Row="0" Grid.Column="1" Height="28"
+                 IsReadOnly="True" Background="#EEEEEE" Margin="0,4"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Статус:" VerticalAlignment="Center" Margin="0,5"/>
+        <ComboBox x:Name="cmbStatus" Grid.Row="1" Grid.Column="1" Height="28" Margin="0,4">
+            <ComboBoxItem Content="Новый"/>
+            <ComboBoxItem Content="В обработке"/>
+            <ComboBoxItem Content="Готов к выдаче"/>
+            <ComboBoxItem Content="Выдан"/>
+            <ComboBoxItem Content="Отменен"/>
+        </ComboBox>
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Адрес пункта выдачи:" VerticalAlignment="Top" Margin="0,5"/>
+        <TextBox x:Name="txtAddress" Grid.Row="2" Grid.Column="1" Height="60"
+                 TextWrapping="Wrap" AcceptsReturn="True"
+                 VerticalScrollBarVisibility="Auto" Margin="0,4"/>
+
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="Дата заказа:" VerticalAlignment="Center" Margin="0,5"/>
+        <DatePicker x:Name="dpOrderDate" Grid.Row="3" Grid.Column="1" Height="28" Margin="0,4"/>
+
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="Дата выдачи:" VerticalAlignment="Center" Margin="0,5"/>
+        <DatePicker x:Name="dpGetDate" Grid.Row="4" Grid.Column="1" Height="28" Margin="0,4"/>
+
+        <StackPanel Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2"
+                    Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+            <Button x:Name="btnDelete" Content="Удалить" Width="120" Height="32"
+                    Background="#C00000" Foreground="White" Visibility="Collapsed"
+                    Margin="0,0,10,0" Click="BtnDelete_Click"/>
+            <Button Content="Сохранить" Width="120" Height="32"
+                    Background="#245C78" Foreground="White"
+                    Margin="0,0,10,0" Click="BtnSave_Click"/>
+            <Button Content="Отмена" Width="120" Height="32" Click="BtnCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

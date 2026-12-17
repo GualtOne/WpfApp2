@@ -1,0 +1,46 @@
+﻿<Window x:Class="WpfApp2.Views.OrdersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Заказы — Пиксель"
+        Height="620" Width="1000"
+        WindowStartupLocation="CenterOwner"
+        Background="#F2F7FA">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="56"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#245C78">
+            <TextBlock Text="Список заказов" Foreground="White" FontSize="16"
+                       FontWeight="Bold" Margin="15" VerticalAlignment="Center"/>
+        </Border>
+
+        <DataGrid x:Name="dgOrders" Grid.Row="1" Margin="15"
+                  AutoGenerateColumns="False" IsReadOnly="True"
+                  SelectionMode="Single" HeadersVisibility="Column"
+                  Background="White" RowBackground="White"
+                  AlternatingRowBackground="#F2F7FA">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Артикул заказа" Binding="{Binding Articul}" Width="120"/>
+                <DataGridTextColumn Header="Статус заказа" Binding="{Binding Status}" Width="150"/>
+                <DataGridTextColumn Header="Адрес пункта выдачи" Binding="{Binding Address}" Width="*"/>
+                <DataGridTextColumn Header="Дата заказа"
+                                    Binding="{Binding OrderDate, StringFormat=dd.MM.yyyy}" Width="120"/>
+                <DataGridTextColumn Header="Дата выдачи"
+                                    Binding="{Binding GetDate, StringFormat=dd.MM.yyyy}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Border Grid.Row="2" Background="White" Margin="15,0,15,10" Padding="10"
+                BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="4">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="btnAddOrder" Content="Добавить заказ" Width="150" Height="32"
+                        Background="#245C78" Foreground="White" Visibility="Collapsed"
+                        Margin="0,0,10,0" Click="BtnAddOrder_Click"/>
+                <Button Content="Закрыть" Width="120" Height="32" Click="BtnClose_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
